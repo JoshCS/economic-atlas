@@ -1,0 +1,1 @@
+window.ATLAS_MAP_CONTEXT=window.ATLAS_MAP_CONTEXT||{};window.ATLAS_MAP_CONTEXT["g01_30"]={"urban":[],"roads":[],"rivers":[],"cities":[["Gambell",-171.73108,63.77971,625],["Savoonga",-170.48332,63.67971,810]]};

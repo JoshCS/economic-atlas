@@ -1,0 +1,1 @@
+window.ATLAS_MAP_CONTEXT=window.ATLAS_MAP_CONTEXT||{};window.ATLAS_MAP_CONTEXT["g21_30"]={"urban":[],"roads":[],"rivers":[{"type":"MultiLineString","coordinates":[[[-71.93971,60.0],[-71.86077,60.02766],[-71.74194,60.05244],[-71.53411,60.07233],[-71.34478,60.06579],[-71.29497,60.0517],[-71.25635,60.05109],[-71.17986,60.06318],[-71.03496,60.06647]]]}],"cities":[]};

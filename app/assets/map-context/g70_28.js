@@ -1,0 +1,1 @@
+window.ATLAS_MAP_CONTEXT=window.ATLAS_MAP_CONTEXT||{};window.ATLAS_MAP_CONTEXT["g70_28"]={"urban":[],"roads":[],"rivers":[],"cities":[["Attu Station",173.25608,52.88025,1],["Eareckson Station",174.10715,52.72106,1]]};

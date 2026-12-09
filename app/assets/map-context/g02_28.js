@@ -1,0 +1,1 @@
+window.ATLAS_MAP_CONTEXT=window.ATLAS_MAP_CONTEXT||{};window.ATLAS_MAP_CONTEXT["g02_28"]={"urban":[],"roads":[],"rivers":[],"cities":[["Nikolski",-168.86769,52.93843,1],["Unalaska",-166.5316,53.86858,4306],["Akutan",-165.76303,54.13998,1591]]};

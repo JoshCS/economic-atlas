@@ -1,0 +1,1 @@
+window.ATLAS_NATIONAL_MOBILITY = {"url":"https://www2.census.gov/ces/opportunity/national_percentile_outcomes.csv","sha256":"058d0065412855c72899af390ebe9348e79cd0eeeee6d2f9d639db6512b7c873","adult_income_rank_parent_p25":40.71,"adult_income_rank_parent_p75":58.13,"reached_top_fifth_parent_p25_pct":9.949};

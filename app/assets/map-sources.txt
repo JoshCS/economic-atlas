@@ -1,0 +1,112 @@
+Geographic geometry and terrain
+
+Close county views use the U.S. Census Bureau's 2024 1:500,000 county and state cartographic boundaries. The same detailed polygons drive outlines, shaded measures and pointer selection.
+
+The dotted sand-colored areas are the Census Bureau's corrected 2020 urban areas. Fine roads are primary highways from 2024 TIGER/Line. City and town points come from the Census Gazetteer and Natural Earth. Close-view rivers come from Natural Earth at 1:10m. These geographic features load from local map files as places come into view. Economic colors, figures and geographic coverage come from the selected measure. The Map details menu controls the geographic overlays.
+https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Urban/MapServer/6
+https://www2.census.gov/geo/tiger/TIGER2024/PRIMARYROADS/
+https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/
+
+National and regional overview geometry: U.S. Census Bureau cartographic boundary files, 2017, via us-atlas 3.0.1 (counties-10m.json). Connecticut and Alaska county outlines are replaced with the Census 2024 1:20m cartographic boundary file, including the nine Connecticut planning regions and Alaska’s Chugach and Copper River Census Areas. Other overview boundaries use the 2017 representation.
+https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_20m.zip
+https://github.com/topojson/us-atlas
+World outlines: Natural Earth, 1:110m, public domain; packaged by world-atlas 2.0.2.
+https://github.com/topojson/world-atlas
+Inland water: Natural Earth, 1:10m lakes, simplified for display. North American lakes use scale ranks 0–5 and a 0.0075° simplification tolerance. Major lakes elsewhere use ranks 0–1.
+https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/ North American rivers are selected from the 1:50m rivers and lake centerlines (scale ranks 1–4, omitting lake centerlines).
+https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-rivers-lake-centerlines/
+https://www.naturalearthdata.com/about/terms-of-use/
+Elevation and bathymetry shading: derived from the AWS Open Data Terrain Tiles collection, originally assembled by Mapzen. The atlas bundles Terrarium zoom level 3 globally, zoom level 5 for North America (168.75° W to 33.75° W, equator to 70.61° N), and zoom level 6 for the contiguous U.S. (135° W to 61.875° W, 21.94° N to 52.48° N). At all three scales, offline relief colors and directional shading are derived from the source elevation and bathymetry. Public elevation sources and required credits are documented in the collection's attribution.
+The contiguous-U.S. overview uses 91 tiles, with X 8–20 and Y 21–27. It has roughly 2.4 km per output sample north to south, compared with roughly 5 km in the North American inset. The overview fades out between 1.5 and 3.25 CSS pixels per sample. At closer zooms a separate, finer layer supplies neutral hillshade over land. It fades as it reaches its own resolution limit. County lines, urban areas, highways, rivers, and labels are drawn directly from vector geometry. The terrain source credits are listed below.
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+Software and package licenses
+
+us
+Copyright 2013-2019 Michael Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+
+world
+Copyright 2013-2019 Michael Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+
+d3
+Copyright 2010-2023 Mike Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+
+topo
+Copyright 2012-2019 Michael Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+Terrain data credits (AWS Open Data Terrain Tiles)
+
+* ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and
+  funded under National Science Foundation awards 1043681, 1559691, and 1542736;
+* Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017;
+* Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM)
+  Österreich;
+* Canada terrain data contains information licensed under the Open Government
+  Licence – Canada;
+* Europe terrain data produced using Copernicus data and information funded by the
+  European Union - EU-DEM layers;
+* Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration
+* Mexico terrain data source: INEGI, Continental relief, 2016;
+* New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New
+  Zealand and the New Zealand Government (All rights reserved);
+* Norway terrain data © Kartverket;
+* United Kingdom terrain data © Environment Agency copyright and/or database right
+  2015. All rights reserved;
+* United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data
+  courtesy of the U.S. Geological Survey.
+
+Fonts
+
+Barlow and Barlow Condensed are licensed under the SIL Open Font License 1.1. The licence text is at assets/fonts/OFL.txt.

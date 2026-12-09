@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light"><meta name="robots" content="noindex"><title>Economic Atlas</title>
+  <link rel="stylesheet" href="atlas.css">
+  <script defer src="assets/atlas-geometry.js"></script><script defer src="map-context.js"></script><script defer src="map-relief.js"></script><script defer src="globe.js"></script>
+  <script defer src="data/series.js"></script><script defer src="data/surveys.js"></script>
+  <script defer src="data/area-groceries.js"></script><script defer src="data/county-meals.js"></script>
+  <script defer src="data/area-wages.js"></script><script defer src="local-groceries.js"></script>
+  <script defer src="data/food-affordability.js"></script><script defer src="meal-affordability.js"></script><script defer src="data/pump-prices.js"></script><script defer src="pump-prices.js"></script>
+  <script defer src="data/family-security.js"></script><script defer src="data/family-wealth.js"></script>
+  <script defer src="data/context-data.js"></script><script defer src="data/local-context.js"></script>
+  <script defer src="data/rent-variance.js"></script><script defer src="data/rent-composition.js"></script><script defer src="data/rent-counts.js"></script><script defer src="acs-method.js"></script>
+  <script defer src="data/cohort-wealth.js"></script><script defer src="data/asec-distribution.js"></script>
+  <script defer src="data/ce-distribution.js"></script><script defer src="data/joint-distribution.js"></script>
+  <script defer src="data/ownership-age.js"></script><script defer src="data/tenure-cash.js"></script><script defer src="data/home-entry.js"></script>
+  <script defer src="data/living-arrangements.js"></script><script defer src="data/down-payment-help.js"></script>
+  <script defer src="data/asec-parents.js"></script><script defer src="data/place-income-fifths.js"></script><script defer src="data/place-income.js"></script><script defer src="measure-records.js"></script><script defer src="stories.js"></script><script defer src="asec-parents.js"></script><script defer src="housing-evidence.js"></script><script defer src="investigations.js"></script>
+  <script defer src="food-budgets.js"></script><script defer src="distribution.js"></script><script defer src="data/annual-home-prices.js"></script><script defer src="data/national-mobility.js"></script><script defer src="data/severe-rent.js"></script><script defer src="data/renter-groups.js"></script><script defer src="renter-groups-rules.js"></script><script defer src="rent-change-story.js"></script><script defer src="housing-topic-readings.js"></script><script defer src="data/renter-fifths.js"></script><script defer src="rent-page.js"></script><script defer src="data/rent-history.js"></script><script defer src="data/renter-groups-history.js"></script><script defer src="rent-history-view.js"></script><script defer src="group-views.js"></script><script defer src="rent-group-view.js"></script><script defer src="group-views-income.js"></script><script defer src="group-views-home.js"></script><script defer src="topic-evidence-readings.js"></script><script defer src="indicator-strip.js"></script><script defer src="question-plan.js"></script><script defer src="reader-evidence.js"></script><script defer src="map-layers.js"></script><script defer src="data/mean-income-fifths.js"></script><script defer src="data/basic-costs.js"></script><script defer src="basic-costs.js"></script>
+  <script defer src="data/childcare.js"></script><script defer src="childcare.js"></script>
+  <script defer src="data/basic-needs.js"></script><script defer src="basic-needs.js"></script><script defer src="data/family-income.js"></script>
+  <script defer src="data/housing-cost-history.js"></script><script defer src="housing-cost-history.js"></script>
+  <script defer src="reader-frames.js"></script><script defer src="panel-model.js"></script><script defer src="household-investigations.js"></script><script defer src="topic-accounts.js"></script><script defer src="topic-accounts-prices.js"></script><script defer src="topic-accounts-home.js"></script><script defer src="topic-accounts-income.js"></script><script defer src="group-views-prices.js"></script><script defer src="data/cpi-all-items-areas.js"></script><script defer src="data/home-value-income.js"></script><script defer src="data/social-security-households.js"></script><script defer src="data/dividend-returns.js"></script><script defer src="data/worker-insurance-offers.js"></script><script defer src="data/opportunity-p75.js"></script><script defer src="map-defaults.js"></script><script defer src="folded-topics.js"></script><script defer src="atlas.js"></script>
+  <script defer src="assets/file-list.js"></script>
+</head>
+<body>
+<header class="mast">
+  <a class="brand" href="#explore" id="home-link"><span class="atlas-mark" aria-hidden="true"></span>Economic Atlas</a>
+  <div class="place-search"><label for="place-input" class="sr-only">Find a state or county</label><span class="search-symbol" aria-hidden="true"></span><input id="place-input" type="search" placeholder="Find a state or county" autocomplete="off" aria-controls="place-results"><div id="place-results" hidden></div></div>
+  <nav aria-label="Workspace"><button id="nav-answer" aria-pressed="true">Investigation</button><button id="nav-topics" aria-pressed="false">Questions</button><button id="nav-news" aria-pressed="false">News</button><button id="nav-data" aria-pressed="false">Data desk</button></nav>
+</header>
+<section id="atlas-startup" aria-label="Atlas loading status">
+  <p role="status">Opening the Economic Atlas…</p>
+  <button type="button" class="link-btn" hidden>Try again</button>
+</section>
+<script>
+  (() => {
+    const panel = document.getElementById('atlas-startup');
+    const message = panel.querySelector('[role="status"]');
+    const retry = panel.querySelector('button');
+    const fromDisk = location.protocol === 'file:';
+    retry.addEventListener('click', () => location.reload());
+    const timer = setTimeout(() => {
+      message.textContent = fromDisk
+        ? 'Still opening. If the Atlas folder is in iCloud Drive, choose Keep Downloaded in Finder.'
+        : 'Still opening. Waiting for the Atlas files to load.';
+      retry.hidden = false;
+    }, 5000);
+    // Deferred application scripts finish before DOMContentLoaded. Map artwork may load later.
+    document.addEventListener('DOMContentLoaded', () => {
+      clearTimeout(timer);
+      if (!panel.isConnected) return;
+      if (panel.dataset.mapUnavailable) {
+        message.textContent = 'The map couldn’t open. You can still explore the investigations and data tables.';
+      } else {
+        message.textContent = fromDisk
+          ? 'The Atlas couldn’t open. Make sure the whole Atlas folder is downloaded, then try again.'
+          : 'The Atlas couldn’t open. Try loading it again.';
+      }
+      retry.hidden = false;
+    }, {once:true});
+  })();
+</script>
+<main class="workspace">
+  <section class="geography" aria-label="Map and economic news">
+    <div class="map-stage">
+      <div id="globe" aria-label="Interactive globe of the United States"></div>
+      <div class="map-caption">
+        <div class="map-pickers">
+          <button type="button" id="map-back" class="map-back" hidden aria-label="Back one step">‹ Back</button>
+          <label class="layer-toolbar map-measure" for="map-layer"><span id="selected-layer-name" aria-hidden="true">Rent burden</span><select id="map-layer" aria-label="Map measure"><option value="">Base map</option></select></label>
+          <label class="layer-toolbar" id="price-map-picker" hidden><span class="picker-label">Grocery measure</span><span id="price-map-name" aria-hidden="true"></span><select id="price-map" aria-label="Grocery measure"><option value="food-meal-week">Weekly meal cost</option><option value="food-income-share">Example: one person’s meals as a share of the middle household’s income</option><option value="food-snap-gap">Gap at maximum SNAP</option><option value="">No shading</option></select></label>
+          <p class="map-hold" id="map-locked" hidden><span>Map locked</span><button type="button" id="unlock-map">Unlock</button></p>
+        </div>
+        <div class="map-title"><span id="map-unit" hidden></span><span id="location-name">United States</span><span id="location-stat" hidden></span><button id="clear-place" type="button" hidden title="Clear the selected place and keep this map view">Clear selection</button></div>
+        <button type="button" class="phone-answer" id="phone-answer" hidden><span class="phone-question"></span><span class="phone-first"></span><span class="phone-more">Read the full answer</span></button>
+      </div>
+      <div class="map-nav" aria-label="Globe controls">
+        <button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+        <button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+        <button id="reset-map" aria-label="Show the United States" title="Show the United States">⌖</button>
+        <details id="map-detail-options">
+          <summary aria-label="Map details" title="Map details">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.2 3 .6-1h4.4l.6 2.3 1.5.9 2.3-.6 2.2 3.8-1.7 1.7v1.8l1.7 1.7-2.2 3.8-2.3-.6-1.5.9-.6 2.3H9.8l-.6-2.3-1.5-.9-2.3.6-2.2-3.8 1.7-1.7v-1.8L3.2 8.2l2.2-3.8 2.3.6 1.5-.9Z" transform="translate(0 1)"/><circle cx="12" cy="12" r="3.2"/></svg>
+          </summary>
+          <div class="map-detail-panel">
+            <label class="hold-setting"><input id="hold-map" type="checkbox" aria-describedby="hold-map-description"> <span id="hold-map-label">Lock map</span></label>
+            <p class="hold-help" id="hold-map-help">Keep this map while the panel changes.</p>
+            <span id="hold-map-description" class="sr-only">Lock the map and its cards while you change questions. Clear this box or choose Follow the panel to let the map follow the panel again.</span>
+            <p>Geography shown at closer zooms</p>
+            <label><input type="checkbox" name="relief" checked> Hillshade</label>
+            <label><input type="checkbox" name="urban" checked> Urban areas <i class="urban-key" aria-hidden="true"></i></label>
+            <label><input type="checkbox" name="routes" checked> Highways &amp; cities <i class="road-key" aria-hidden="true"></i></label>
+            <label><input type="checkbox" name="rivers" checked> Rivers <i class="river-key" aria-hidden="true"></i></label>
+            <a href="assets/map-sources.txt" target="_blank" rel="noopener">Map sources</a>
+          </div>
+        </details>
+      </div>
+      <div class="map-readings" id="map-readings" role="group" aria-label="Economic measures for this investigation"></div>
+    </div>
+    <section id="layer-details" aria-label="Map key and data">
+      <details id="map-legend" hidden>
+        <summary aria-label="Map color ranges" title="Map color ranges"><span class="legend-low"></span><span class="legend-ramp" aria-hidden="true"></span><span class="legend-high"></span></summary>
+        <ul class="legend-key" aria-label="All map colors"></ul>
+      </details>
+      <div class="layer-description"><strong id="mapped-place-value" hidden></strong><span id="layer-scope"></span><p id="layer-reading" aria-live="polite"></p><p id="layer-note" hidden></p><span id="map-coverage" hidden></span></div>
+      <div class="map-data-links"><button class="link-btn" id="layer-table" hidden>Map data</button><button id="browse-tables" class="link-btn">Browse all tables</button></div>
+    </section>
+    <section class="wire" aria-label="Economic news"><div class="wire-heading"><h2>In the news</h2><div class="wire-arrows"><button id="news-prev" aria-label="Previous release">‹</button><button id="news-next" aria-label="Next release">›</button></div></div><div id="news-item"></div></section>
+  </section>
+  <section class="drawer" id="investigation" aria-label="Investigation workspace">
+    <p id="held-place-note" hidden></p>
+    <div id="workspace-content"></div><div id="announcer" role="status" aria-live="polite" class="sr-only"></div>
+  </section>
+</main>
+<noscript><style>#atlas-startup{display:none}</style>This atlas uses JavaScript to rotate the map and calculate comparisons from bundled public data.</noscript>
+</body></html>
