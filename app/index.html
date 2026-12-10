@@ -2,9 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="dark light"><meta name="robots" content="noindex"><title>Economic Atlas | Explore the U.S. economy</title>
-  <meta name="description" content="Compare a U.S. economic headline with the evidence for a place or group. Explore rent, prices, income and wealth in public data.">
-  <link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="entry.css">
+  <meta name="color-scheme" content="dark light"><meta name="robots" content="noindex"><title>Economic Atlas</title>
+  <link rel="stylesheet" href="atlas.css">
   <script defer src="assets/atlas-geometry.js"></script><script defer src="map-context.js"></script><script defer src="map-relief.js"></script><script defer src="globe.js"></script>
   <script defer src="data/series.js"></script><script defer src="data/surveys.js"></script>
   <script defer src="data/area-groceries.js"></script><script defer src="data/county-meals.js"></script>
@@ -24,13 +23,6 @@
   <script defer src="data/housing-cost-history.js"></script><script defer src="housing-cost-history.js"></script>
   <script defer src="reader-frames.js"></script><script defer src="panel-model.js"></script><script defer src="household-investigations.js"></script><script defer src="topic-accounts.js"></script><script defer src="topic-accounts-prices.js"></script><script defer src="topic-accounts-home.js"></script><script defer src="topic-accounts-income.js"></script><script defer src="group-views-prices.js"></script><script defer src="data/cpi-all-items-areas.js"></script><script defer src="data/home-value-income.js"></script><script defer src="data/social-security-households.js"></script><script defer src="data/dividend-returns.js"></script><script defer src="data/worker-insurance-offers.js"></script><script defer src="data/opportunity-p75.js"></script><script defer src="map-defaults.js"></script><script defer src="folded-topics.js"></script><script defer src="atlas.js"></script>
   <script defer src="assets/file-list.js"></script>
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Economic Atlas | Explore the U.S. economy">
-  <meta property="og:description" content="Explore a county, compare households, and trace an economic headline to the data behind it.">
-  <meta property="og:url" content="https://joshcs.github.io/economic-atlas/app/">
-  <meta property="og:image" content="https://joshcs.github.io/economic-atlas/assets/share.png">
-  <meta property="og:image:alt" content="Economic Atlas. Mecklenburg County renters spending at least 30% of income on rent and utilities, 2020–2024: 49% of eligible households and 91% of those earning under $50,000.">
-  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header class="mast">
@@ -38,17 +30,6 @@
   <div class="place-search"><label for="place-input" class="sr-only">Find a state or county</label><span class="search-symbol" aria-hidden="true"></span><input id="place-input" type="search" placeholder="Find a state or county" autocomplete="off" aria-controls="place-results"><div id="place-results" hidden></div></div>
   <nav aria-label="Workspace"><button id="nav-answer" aria-pressed="true">Investigation</button><button id="nav-topics" aria-pressed="false">Questions</button><button id="nav-news" aria-pressed="false">News</button><button id="nav-data" aria-pressed="false">Data desk</button></nav>
 </header>
-<aside class="atlas-guide" id="atlas-guide" aria-labelledby="guide-title" hidden>
-  <div class="guide-intro">
-    <p class="guide-edition">U.S. economy <span aria-hidden="true">/</span> Working prototype</p>
-    <h2 id="guide-title">Who does the headline leave out?</h2>
-    <p>Pick a place to see who a number counts. Compare households by income or age, then follow the number back to its source.</p>
-  </div>
-  <div class="guide-links">
-    <a class="guide-example" href="index.html?example=mecklenburg#rent-groups"><span class="guide-arrow" aria-hidden="true">↗</span><span><small>Try a local story</small>Compare renters in Mecklenburg County</span></a>
-    <div class="guide-more"><a class="guide-about" href="../index.html">About the Atlas</a><a class="guide-about" href="../index.html#reporting">How to check a source <span aria-hidden="true">→</span></a></div>
-  </div>
-</aside>
 <section id="atlas-startup" aria-label="Atlas loading status">
   <p role="status">Opening the Economic Atlas…</p>
   <button type="button" class="link-btn" hidden>Try again</button>
