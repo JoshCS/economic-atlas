@@ -93,7 +93,9 @@
     history.push({...page});if(history.length>80)history.shift();
     forward.length=0;stepNow++;
     const stamp=stampNextStep;stampNextStep=false;
-    try{window.history[stamp?'replaceState':'pushState']({atlasStep:stepNow},'');}catch(e){}
+    try{const url=new URL(location.href);
+      const hasExample=url.searchParams.has('example');if(hasExample)url.searchParams.delete('example');
+      window.history[stamp?'replaceState':'pushState']({atlasStep:stepNow},'',hasExample?url.href:undefined);}catch(e){}
   }
   let wireIndex=0, lookupOrder=[], globe, csvData=null;
   let layers, mapMeasures=[], mapFilterKey, heldMap=null, drawnHold;
@@ -1678,6 +1680,8 @@
     if(note.textContent!==text)note.textContent=text;
   }
   function render(){
+    const guide=document.getElementById('atlas-guide');
+    if(guide)guide.hidden=!!location.hash||page.view!=='story'||page.story!=='housing'||page.place!=='US'||history.length>0;
 
 
     if(page.view==='story'&&page.groupView){const p=place(), key=GV?.current(page,p);
@@ -2083,9 +2087,18 @@
       $('#investigation').scrollIntoView({block:'start'});
     }
   }
+  const entryExample=new URLSearchParams(location.search).get("example");
   const initialStory=linkedStory();
   if(initialStory)page=unfold({...page,story:initialStory,layer:storyLayer(initialStory),groupView:linkedGroup()||undefined});
+  if(initialStory==='rent-groups' && ['mecklenburg','mecklenburg-source'].includes(entryExample) && placeIndex.has('37119')){
+    page={...page,place:'37119',band:'under50',tab:entryExample==='mecklenburg-source'?'sources':'answer'};
+    focusMap();
+  }
   renderNews();render();
+  if(initialStory==='rent-groups' && entryExample==='mecklenburg-source'){
+    const evidence=$('#reading-sources > details.rent-receipt');
+    if(evidence){evidence.parentElement.prepend(evidence);evidence.open=true;}
+  }
   stepNow=browserStep()??0;
   try{window.history.replaceState({atlasStep:stepNow},'');}catch(e){}
   window.addEventListener('popstate',browserMoved);

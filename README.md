@@ -4,7 +4,9 @@
 
 Economic Atlas is a map that answers questions about money and the cost of living in the United States. You pick a question and a place. It shows the answer in words and charts, and it names the source of each number.
 
-**Try it here: [joshcs.github.io/economic-atlas/app](https://joshcs.github.io/economic-atlas/app/)**
+**[Explore the Atlas](https://joshcs.github.io/economic-atlas/app/)** or [read the project overview](https://joshcs.github.io/economic-atlas/).
+
+**Try a local story.** Take Mecklenburg County, North Carolina, in the 2020 to 2024 Census survey. About 49% of eligible renter households spent at least 30% of their income on rent and utilities. Among those earning under $50,000, about 91% did. [Compare the two groups](https://joshcs.github.io/economic-atlas/app/?example=mecklenburg#rent-groups) or [inspect the counts and margin of error](https://joshcs.github.io/economic-atlas/app/?example=mecklenburg-source#rent-groups).
 
 The code is under the MIT licence: anyone may use, copy and change it if they keep the copyright notice. The data comes from public sources and keeps their terms. See [Licence and credits](#licence-and-credits).
 

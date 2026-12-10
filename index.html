@@ -6,16 +6,16 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#111d22">
-<title>Economic Atlas: see who a number describes</title>
-<meta name="description" content="A map-based tool that takes a claim about the economy and shows who the number describes. Early prototype by one maker. A draft is open to try.">
+<title>Economic Atlas | The economy where you live</title>
+<meta name="description" content="Compare a national economic headline with the evidence for a county, an income group or a generation. Explore the free public prototype and inspect its sources.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://joshcs.github.io/economic-atlas/">
-<meta property="og:title" content="Economic Atlas: see who a number describes">
-<meta property="og:description" content="Economic Atlas takes a question about the economy and shows who the number describes.">
+<meta property="og:title" content="Economic Atlas | The economy where you live">
+<meta property="og:description" content="Explore U.S. economic data by place and household. See who a headline counts and check its source.">
 <meta property="og:image" content="https://joshcs.github.io/economic-atlas/assets/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The words: See who a number describes. Economic Atlas, an early prototype.">
+<meta property="og:image:alt" content="Economic Atlas. Mecklenburg County renters spending at least 30% of income on rent and utilities, 2020–2024: 49% of eligible households and 91% of those earning under $50,000.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/BarlowCondensed-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
@@ -24,178 +24,63 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
 <header class="top">
   <div class="wrap top-row">
-    <p class="brand">Economic Atlas</p>
-    <nav aria-label="Sections">
-      <ul>
-        <li><a href="#ask">What you can ask</a></li>
-        <li><a href="#looks">What it looks like</a></li>
-        <li><a href="#status">Project status</a></li>
-      </ul>
-    </nav>
+    <a class="brand" href="#main"><span class="globe-mark" aria-hidden="true"></span>Economic Atlas</a>
+    <nav aria-label="Project"><a href="#ask">Questions</a><a href="#reporting">Sources</a><a class="nav-open" href="app/">Open the Atlas <span aria-hidden="true">↗</span></a></nav>
   </div>
 </header>
-
 <main id="main">
-
-<section class="hero" aria-labelledby="h-hero">
-  <div class="wrap">
-    <h1 id="h-hero">See who a number describes</h1>
-    <p class="measure">Economic Atlas is a map-based tool for checking a claim about the economy. You start with a question or a news claim. It shows which people the number counts. You can then see how it changes by income, age and place. It also says what the data can't tell you.</p>
-    <p class="small status">Early prototype · A draft is open to try · <a href="app/">Open the Atlas</a></p>
-    <figure class="hero-shot">
-      <picture>
-        <source media="(max-width: 899px)" srcset="assets/opening-panel-1x.webp 560w, assets/opening-panel.webp 1066w" sizes="(max-width: 699px) calc(100vw - 40px), 560px" width="560" height="766">
-        <img src="assets/opening-1440-1x.webp" srcset="assets/opening-1440-1x.webp 1200w, assets/opening-1440.webp 2400w" sizes="(min-width: 1280px) 1200px, calc(100vw - 96px)" width="1200" height="750" fetchpriority="high" alt="The Economic Atlas opening screen at desktop width. A map of the United States shaded by state, headed United States 51.1%. Two cards under the map read: renters paying 30% or more of their income on rent and utilities, about 51 in 100; renters paying 50% or more, about 26 in 100. Beside the map, the question How hard does rent hit renters? and its answer: about 51 in 100 renter households pay 30% or more of their income on rent and utilities, and about 26 in 100 pay 50% or more.">
-      </picture>
-      <figcaption>The opening view: the share of renter households that spent at least 30% of income on rent and utilities.</figcaption>
+  <section class="hero wrap" aria-labelledby="h-hero">
+    <div class="hero-words">
+      <p class="edition">U.S. public data <span aria-hidden="true">/</span> Working prototype</p>
+      <h1 id="h-hero">What does the national number mean where you live?</h1>
+      <p class="standfirst">In the 2020–2024 Census survey, about half of eligible U.S. renter households spent at least 30% of their income on rent and utilities. Mecklenburg County looked similar until you narrowed the count to renters earning under $50,000.</p>
+      <a class="primary" href="app/?example=mecklenburg#rent-groups">Explore the rent comparison <span aria-hidden="true">→</span></a>
+      <a class="under" href="app/">Find your county in the Atlas</a>
+    </div>
+    <figure class="case-card" aria-labelledby="case-heading" id="looks">
+      <div class="place-strip"><span class="place-cross" aria-hidden="true">⌖</span> Mecklenburg County, North Carolina</div>
+      <img class="county-map" src="assets/mecklenburg-map.webp" width="1320" height="430" alt="The Atlas map centers on Charlotte in Mecklenburg County, with Gastonia to the west.">
+      <div class="chart-content">
+        <h2 id="case-heading">How many renters spent at least 30% of their income on rent and utilities?</h2>
+        <dl class="rent-bars">
+          <div><dt>All eligible renter households</dt><dd><strong>49%</strong><span class="track" aria-hidden="true"><i style="width:49.44%"></i></span></dd></div>
+          <div><dt>Those earning under $50,000</dt><dd><strong>91%</strong><span class="track highlight" aria-hidden="true"><i style="width:91.16%"></i></span></dd></div>
+        </dl>
+      </div>
+      <figcaption>Census Bureau · American Community Survey, 2020–2024. Households must pay cash rent and have income above zero.</figcaption>
     </figure>
-  </div>
-</section>
-
-<section id="ask" aria-labelledby="h-ask">
-  <div class="wrap">
-    <h2 id="h-ask" class="before-group">What you can ask</h2>
-    <div class="cols ruled-grid">
-      <div class="ruled">
-        <h3>Who does this number describe?</h3>
-        <p>In 2026, 22.7% of U.S. adults aged 25 to 34 shared a household with a parent. Economic Atlas worked that out from the Census Bureau's Current Population Survey. Count only those living in a parent's home, and it is 17.9%. The two figures count different people.</p>
-      </div>
-      <div class="ruled">
-        <h3>What about people who earn less?</h3>
-        <p>Take rent in one county. Switch from all renters to households with income under $50,000. The worked case below shows the change.</p>
-      </div>
-      <div class="ruled">
-        <h3>What about where I live?</h3>
-        <p>From January 2019 to October 2026, grocery prices for U.S. urban shoppers rose 33.8%. Average hourly pay at private businesses rose about 37%. Both figures come from the Bureau of Labor Statistics. Pin a county in a state or D.C. and you get one of 23 metro grocery figures, or the figure for its group of states.</p>
-      </div>
-      <div class="ruled">
-        <h3>What can't this number tell me?</h3>
-        <p>Take U.S. families headed by someone aged 30 to 39, in the Federal Reserve's Survey of Consumer Finances. The middle family's net worth was about $61,000 in 1992 and about $84,000 in 2025, in 2025 dollars. About 77% of the growth in average net worth came from the wealthiest tenth of those families. The two surveys asked different families, so this can't tell you how many individual families gained.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="looks" aria-labelledby="h-looks">
-  <div class="wrap">
-    <h2 id="h-looks" class="before-group">Here's what it looks like</h2>
-    <div class="shots">
-      <figure>
-        <div class="cols pair">
-          <img src="assets/rent-all-pair-1x.webp" srcset="assets/rent-all-pair-1x.webp 560w, assets/rent-all-pair.webp 1066w" sizes="(min-width: 1280px) 560px, (min-width: 900px) calc(50vw - 72px), (max-width: 699px) calc(100vw - 40px), 560px" width="560" height="876" loading="lazy" alt="The question Which renters pay 30% or more, by how much they earn? for Mecklenburg County, North Carolina, with All income groups chosen. It reads: about 95 in 100 renter households earning under $20,000 paid 30% or more of their income on rent and utilities. Bars show the share for five income groups, from 94.9% under $20,000 to 7.8% at $75,000 or more. A dashed line marks all renter households, 49.4%.">
-          <img src="assets/rent-under50k-pair-1x.webp" srcset="assets/rent-under50k-pair-1x.webp 560w, assets/rent-under50k-pair.webp 1066w" sizes="(min-width: 1280px) 560px, (min-width: 900px) calc(50vw - 72px), (max-width: 699px) calc(100vw - 40px), 560px" width="560" height="876" loading="lazy" alt="The same question with Under $50,000 combined chosen. It reads: about 91 in 100 renter households earning under $50,000 a year paid 30% or more of their income on rent and utilities. The three bars for incomes under $50,000 are darker.">
-        </div>
-        <figcaption>The rent answer for Mecklenburg County: all renters, then households with income under $50,000.</figcaption>
-      </figure>
-      <figure>
-        <picture>
-          <source media="(max-width: 899px)" srcset="assets/wealth-same-age-crop-1x.webp 560w, assets/wealth-same-age-crop.webp 1066w" sizes="(max-width: 699px) calc(100vw - 40px), 560px" width="560" height="636">
-          <img src="assets/wealth-same-age-1440-1x.webp" srcset="assets/wealth-same-age-1440-1x.webp 1200w, assets/wealth-same-age-1440.webp 2400w" sizes="(min-width: 1280px) 1200px, calc(100vw - 96px)" width="1200" height="750" loading="lazy" alt="Part of the answer to How was income divided between the top and bottom?, beside a map of the United States. The open section, Wealth of the middle family in its thirties, reads: the family in the middle had $60,919 in 1992 and $83,708 in 2025. A chart shows the change for each income fifth, from $349 more for the lowest fifth to $292,063 more for the highest.">
-        </picture>
-        <figcaption>Net worth of families in their thirties, in 1992 and 2025.</figcaption>
-      </figure>
-      <div class="cols pair-figs">
-        <figure>
-          <img src="assets/county-zoom-map-1x.webp" srcset="assets/county-zoom-map-1x.webp 560w, assets/county-zoom-map.webp 1120w" sizes="(min-width: 1280px) 560px, (min-width: 900px) calc(50vw - 72px), (max-width: 699px) calc(100vw - 40px), 560px" width="560" height="420" loading="lazy" alt="A close map view of Buncombe County, North Carolina, shaded by middle household income. Around it are the names of nearby counties, such as Madison, Haywood and Henderson, and of towns such as Woodfin, Black Mountain and Fletcher. Highways show as thin lines.">
-          <figcaption>Pick a county and the map moves in. It adds county names, town names and highways.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/find-question-panel-1x.webp" srcset="assets/find-question-panel-1x.webp 560w, assets/find-question-panel.webp 1066w" sizes="(min-width: 1280px) 560px, (min-width: 900px) calc(50vw - 72px), (max-width: 699px) calc(100vw - 40px), 560px" width="560" height="420" loading="lazy" alt="The question guide, headed What are you trying to understand? Did paychecks keep up with groceries? is typed in the box. Below it are four suggested questions, the first being Did earnings in the United States keep up with rising prices?">
-          <figcaption>Type a headline or question. It suggests topics the Atlas already covers.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section aria-labelledby="h-case">
-  <div class="wrap case">
-    <div class="case-a">
-      <h2 id="h-case">Suppose you rent in Mecklenburg County, North Carolina.</h2>
-      <p>Start with all renters, in the Census Bureau's American Community Survey for 2020 to 2024. Of 200,234 renter households with cash rent and income above zero, 99,003 spent at least 30% of income on rent and utilities. That's about <span class="fig">49%</span>.</p>
-      <p>Now switch to renter households with income under $50,000. For them it was 68,034 of 74,632, about <span class="fig">91%</span>. That is 41.72 points higher, with a 90% margin of error of plus or minus 1.21 points.</p>
-    </div>
-    <figure class="case-fig">
-      <img src="assets/source-receipt-1x.webp" srcset="assets/source-receipt-1x.webp 560w, assets/source-receipt.webp 978w" sizes="(min-width: 1280px) 560px, (min-width: 900px) calc(50vw - 72px), (max-width: 699px) calc(100vw - 40px), 560px" width="560" height="554" loading="lazy" alt="The source note for the under $50,000 rent figure, opened under Where does this number come from? on the Sources tab. It reads: about 68,034 of 74,632 eligible households, an estimate of 91.16% with a 90% margin of plus or minus 1.03 percentage points, and 41.72 points above the rate for all eligible renters, margin 1.21. It says who is counted and how the margin is worked out, and links to Census table B25106 and a JSON download.">
-      <figcaption>Where a number comes from: the counts, the margin of error and the Census table.</figcaption>
-    </figure>
-    <div class="case-b">
-      <h3 class="sub">What these figures can't tell you</h3>
-      <p>These are survey estimates of households, and the second group is part of the first. The 200,234 leaves out another 9,126 renter households that paid no rent in money or had no income. The survey doesn't say why rent takes that share, or describe any one household.</p>
-    </div>
-  </div>
-</section>
-
-<div class="band">
-  <section aria-labelledby="h-why">
-    <div class="wrap">
-      <h2 id="h-why">Why I'm building this</h2>
-      <div class="measure">
-        <p>The economy is usually explained in averages, but people don't live in averages. I hear that inflation is cooling, or that millennials are wealthier than boomers were at the same age. I want to know what that means for people like me.</p>
-        <p>To check that myself, I'd have to know what to look up and how each survey works. I don't think you should have to become an economist first.</p>
-      </div>
+  </section>
+  <section class="section wrap" id="ask" aria-labelledby="h-ask">
+    <div class="section-lead"><h2 id="h-ask">Start with a question</h2><p>Choose a topic you care about. Each answer names the people and places the data can describe.</p></div>
+    <div class="question-list">
+      <a href="app/#rent-groups"><span class="topic">Housing</span><strong>Who feels the rent squeeze in my county?</strong><span aria-hidden="true">↗</span></a>
+      <a href="app/#groceries"><span class="topic">Food prices</span><strong>What does a week of groceries cost?</strong><span aria-hidden="true">↗</span></a>
+      <a href="app/#cohort-distribution"><span class="topic">Wealth across generations</span><strong>How much did families in their thirties own then and now?</strong><span aria-hidden="true">↗</span></a>
     </div>
   </section>
-
-  <section id="status" aria-labelledby="h-status">
-    <div class="wrap">
-      <h2 id="h-status">About the pre-beta</h2>
-      <div class="measure">
-        <p>Economic Atlas is a working prototype. A <a href="app/">draft is open to try</a>, and the <a href="https://github.com/JoshCS/economic-atlas">code is on GitHub</a>.</p>
+  <div class="band" id="reporting">
+    <section class="section wrap reporting" aria-labelledby="h-reporting">
+      <div><h2 id="h-reporting">Before you quote the number</h2><p class="intro-text">For a local story or a classroom discussion, the most useful question can be who got left out.</p>
+        <p>In Mecklenburg County, the 91% estimate comes from 68,034 of 74,632 eligible renter households earning under $50,000. The survey leaves out households with no cash rent or no income. It cannot tell us why an individual household struggled.</p>
+        <a class="text-link" href="app/?example=mecklenburg-source#rent-groups">Inspect the source in the Atlas <span aria-hidden="true">→</span></a>
       </div>
-      <div class="cols lists">
-        <div>
-          <h3>What was checked on 23 November</h3>
-          <ul>
-            <li>None of the 126 source files then on the project's list had changed since they were recorded.</li>
-            <li>Twelve data files rebuilt from those sources exactly matched the copies the app uses.</li>
-            <li>For eleven of 24 test questions, a separate calculation from the source files matched the Atlas's numbers.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>What isn't done yet</h3>
-          <ul>
-            <li>Nobody has tested whether readers understand the answers.</li>
-            <li>I update the sources by hand.</li>
-            <li>One income figure I rebuilt differs slightly from the published one, and I don't know why.</li>
-          </ul>
-        </div>
+      <div class="source-notes">
+        <h3>What to carry into a story</h3>
+        <dl><div><dt>Who and where</dt><dd>Name the group and geography. Some questions have only national data. Some local estimates cover several counties together.</dd></div>
+        <div><dt>When and how certain</dt><dd>This survey combines five years. The estimate for the under-$50,000 group is 91.16%, with a 90% margin of error of ±1.03 percentage points.</dd></div>
+        <div><dt>Where to check it</dt><dd>Open Sources to inspect the counts and the Census table. The Data desk lets you download tables for your own analysis.</dd></div></dl>
       </div>
-    </div>
-  </section>
-</div>
-
-<section aria-labelledby="h-faq">
-  <div class="wrap">
-    <h2 id="h-faq" class="before-group">Questions about the project</h2>
-    <div class="cols ruled-grid">
-      <div class="ruled">
-        <h3>Is this an AI chatbot?</h3>
-        <p>No. The numbers come from public data tables and calculations. No outside reviewer has checked them yet.</p>
-      </div>
-      <div class="ruled">
-        <h3>Where do the numbers come from?</h3>
-        <p>From the Census Bureau, the Bureau of Labor Statistics, the Federal Reserve and the Bureau of Economic Analysis. Also from the Urban Institute and other published research. Each answer has a Sources tab. It lists each figure with its source, its period and what it counts.</p>
-      </div>
-      <div class="ruled">
-        <h3>What can't it tell me?</h3>
-        <p>It can't tell you why a number changed. Some questions only have national data, so the answer stays national.</p>
-      </div>
-      <div class="ruled">
-        <h3>Does it cover my county?</h3>
-        <p>The rent figures cover 3,222 counties and similar areas in the Census Bureau's 2020 to 2024 survey. The map hides a figure when its 90% margin of error is wider than ten points. For all renters, that happens in about a third of counties.</p>
-      </div>
-      <div class="ruled">
-        <h3>Who makes it?</h3>
-        <p>I do. I'm Josh Cottrell-Schloemer.</p>
-      </div>
-    </div>
+    </section>
   </div>
-</section>
-
+  <section class="section wrap project" id="status" aria-labelledby="h-status">
+    <div><h2 id="h-status">An open Atlas, still in development</h2><p>Economic Atlas is free to use. The public release includes the browser app, its code and the data it displays. Source agencies retain their own terms.</p>
+      <div class="link-stack"><a class="text-link" href="https://github.com/JoshCS/economic-atlas">Explore the repository <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/JoshCS/economic-atlas/issues">Report a problem <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="project-notes"><h3>What works today</h3><p>Explore 27 questions across five topic areas. Type a headline or question to find a matching investigation. The answers use bundled data, so you can inspect where a figure came from.</p>
+      <h3>What still needs work</h3><p>Rent has the most complete coverage. The data is a snapshot, the scripts for rebuilding it are not yet public, and no outside expert has reviewed the estimates. Check the source before relying on a figure. Publishing the steps behind each table would let others rebuild the numbers themselves.</p></div>
+  </section>
 </main>
 
 <footer class="foot">
